@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Register</title>
+</head>
+<body>
+
+    <h1>Create an Account</h1>
+
+    <form action="/auth/register" method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Phone</label>
+        <input type="tel" name="phone" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Register As</label>
+        <select name="role" required>
+            <option value="donor">Donor</option>
+            <option value="recipient">Recipient</option>
+        </select>
+
+        <!-- Common location details for donors and recipients -->
+        <label>City</label>
+        <input type="text" name="city" required>
+
+        <label>Locality</label>
+        <input type="text" name="locality" required>
+
+        <label>PIN Code</label>
+        <input type="text" name="pin_code" required>
+
+        <!-- Additional details for donors -->
+        <label>Blood Group</label>
+        <select name="blood_group">
+            <option value="">Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" name="age" min="18">
+
+        <label>Last Donation Date</label>
+        <input type="date" name="last_donation_date">
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</body>
+</html>

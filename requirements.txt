@@ -5,7 +5,7 @@ alembic
 psycopg2-binary
 jinja2
 python-multipart
-passlib[argon2]
+pwdlib[argon2]
 itsdangerous
 python-dotenv
 psycopg[binary]
